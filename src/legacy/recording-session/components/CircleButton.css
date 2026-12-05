@@ -1,0 +1,15 @@
+.circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-heavy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-main);
+}
+.circle-btn:hover {
+    background: var(--bg-env);
+}

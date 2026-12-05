@@ -1,0 +1,25 @@
+.dashboard {
+    width: 1200px;
+    height: 760px;
+    background: var(--panel-white);
+    border: 1px solid var(--border-heavy);
+    box-shadow: var(--shadow-panel);
+    padding: 40px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 40px;
+    position: relative;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 20px;
+    height: 100%;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+}

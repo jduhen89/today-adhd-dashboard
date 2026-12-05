@@ -1,0 +1,42 @@
+.timer-overlay {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    right: 32px;
+    background: var(--panel-white);
+    border: 1px solid var(--border-heavy);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.timer-display {
+    font-size: 5.5rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.timer-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.meta-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.take-label {
+    font-size: 0.75rem;
+    color: var(--text-main);
+    font-weight: 700;
+    text-transform: uppercase;
+}

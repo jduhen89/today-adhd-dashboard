@@ -1,0 +1,47 @@
+.action-panel {
+    background: var(--panel-white);
+    border: 1px solid var(--border-heavy);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.action-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.btn-stop {
+    width: 100%;
+    background: var(--dark-btn);
+    color: var(--bg-env);
+    border: none;
+    padding: 20px;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.btn-stop:hover {
+    background: #222;
+}
+
+.stop-icon {
+    width: 14px;
+    height: 14px;
+    background: var(--accent-red);
+    border-radius: 0px;
+}

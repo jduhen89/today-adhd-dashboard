@@ -1,0 +1,182 @@
+/* ---- page frame ------------------------------------------------------------ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+}
+.app__strip {
+  padding-block: var(--s-4) var(--s-2);
+}
+.app__banners {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+}
+.app__banners:empty {
+  display: none;
+}
+.view {
+  padding-block: var(--s-4) var(--s-7);
+  animation: view-in var(--dur-2) var(--ease);
+}
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- shared column mechanics ------------------------------------------------
+   Desktop: explicit columns, so every module keeps a fixed place.
+   Phones: columns dissolve and slots follow --o (the phone reading order). */
+.layout {
+  display: grid;
+  gap: var(--s-5);
+  align-items: start;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+}
+.slot > .module {
+  flex: 1;
+}
+
+/* ---- 1. Now: one big card, the timer, the next fixed thing ----------------- */
+.layout--now {
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+}
+
+/* ---- 2. Day: the hours, with the Now card beside them ---------------------- */
+.layout--day {
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+}
+
+/* ---- 3. Lanes: Now / Today / Later / To sort ------------------------------- */
+.layout--lanes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.lane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.lane__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 0 var(--s-1);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: var(--s-2);
+}
+.lane__title {
+  font-size: var(--t-s);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.lane--now .lane__head {
+  border-bottom-color: var(--accent);
+}
+.lane__hint {
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+}
+
+/* ---- 4. Overview: everything in a fixed grid -------------------------------- */
+.layout--overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* a quiet pointer to the other modes, under the Now layout */
+.more-line {
+  margin-top: var(--s-5);
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+.more-line a {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* ---- breakpoints ------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .layout--lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1099px) {
+  .layout--overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layout--overview .col--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 859px) {
+  .layout--now,
+  .layout--day {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .layout--now .col,
+  .layout--day .col {
+    display: contents;
+  }
+  .layout--now .slot,
+  .layout--day .slot {
+    order: var(--o, 50);
+  }
+}
+
+@media (max-width: 719px) {
+  .wrap {
+    padding-inline: var(--s-4);
+  }
+  .layout,
+  .col {
+    gap: var(--s-4);
+  }
+  .layout--lanes,
+  .layout--overview {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .layout--overview .col,
+  .layout--overview .col--wide {
+    display: contents;
+  }
+  .layout--overview .slot {
+    order: var(--o, 50);
+  }
+  .module {
+    padding: var(--s-4);
+    border-radius: var(--r-m);
+  }
+  .view {
+    padding-block: var(--s-3) var(--s-6);
+  }
+}

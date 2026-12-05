@@ -1,0 +1,51 @@
+:root {
+    --bg-env: #f2ff8c;
+    --panel-white: #ffffff;
+    --panel-soft: #fcfcfc;
+    --panel-taupe: #f5f5f5;
+
+    --text-main: #000000;
+    --text-muted: #666666;
+    --text-light: #999999;
+
+    --border-heavy: #000000;
+    --border-thin: #e0e0e0;
+    --border-grid: #000000;
+
+    --accent-red: #ff3b30;
+    --accent-red-glow: rgba(255, 59, 48, 0.2);
+    --dark-btn: #000000;
+
+    --r-outer: 0px;
+    --r-card: 12px;
+    --r-inner: 4px;
+    --r-pill: 100px;
+
+    --shadow-panel: 0 10px 40px rgba(0,0,0,0.08);
+    --shadow-glass: none;
+    --shadow-btn: none;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-env);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* React mount point: render children as direct flex items of <body>,
+   matching the original markup where .dashboard sits inside <body>. */
+#root {
+    display: contents;
+}

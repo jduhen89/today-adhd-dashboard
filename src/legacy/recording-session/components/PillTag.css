@@ -1,0 +1,23 @@
+.pill-tag {
+    background: transparent;
+    border: 1px solid var(--border-heavy);
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+.pill-tag:hover {
+    background: var(--text-main);
+    color: white;
+}
+.pill-tag svg {
+    width: 12px;
+    height: 12px;
+}

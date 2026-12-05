@@ -1,0 +1,99 @@
+.nodes-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.node-card {
+    background: var(--panel-white);
+    border: 1px solid var(--border-heavy);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.node-title {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-heavy);
+    width: 100%;
+    padding-bottom: 4px;
+}
+
+.radial-gauge {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    position: relative;
+}
+.radial-gauge svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+.gauge-bg {
+    fill: none;
+    stroke: var(--panel-taupe);
+    stroke-width: 12;
+}
+.gauge-fg {
+    fill: none;
+    stroke: var(--text-main);
+    stroke-width: 12;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 0.1s ease-out;
+}
+
+.node-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+.node-value span {
+    display: block;
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.freq-card {
+    grid-column: span 2;
+    background: var(--panel-white);
+    border: 1px solid var(--border-heavy);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.freq-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+.freq-bars {
+    display: flex;
+    gap: 2px;
+    height: 24px;
+    align-items: flex-end;
+}
+.f-bar {
+    width: 6px;
+    background: var(--text-main);
+    border-radius: 0px;
+    transition: height 0.08s ease;
+}

@@ -1,0 +1,49 @@
+.hero-panel {
+    background: var(--panel-taupe);
+    border: 1px solid var(--border-heavy);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+}
+
+.hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 10;
+}
+
+.session-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    max-width: 400px;
+}
+.session-title span {
+    color: var(--text-muted);
+    font-weight: 400;
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+    text-transform: none;
+}
+
+.input-source {
+    background: var(--bg-env);
+    border: 1px solid var(--border-heavy);
+    padding: 10px 16px;
+    border-radius: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

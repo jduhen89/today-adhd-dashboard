@@ -1,0 +1,315 @@
+/* ---- buttons: one family (solid + quiet), three sizes -------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-m);
+  border: 1px solid transparent;
+  font-size: var(--t-s);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+.btn--solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--solid:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  transform: translateY(var(--lift));
+}
+.btn--quiet {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn--quiet:hover:not(:disabled) {
+  border-color: var(--control);
+  background: var(--surface-2);
+  transform: translateY(var(--lift));
+}
+.btn--small {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-xs);
+  border-radius: var(--r-s);
+}
+.btn--large {
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  font-size: var(--t-m);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border-radius: var(--r-m);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.icon-btn.is-on {
+  color: var(--accent);
+}
+.icon-btn.is-on svg {
+  fill: currentColor;
+}
+.icon-btn--small {
+  width: 36px;
+  height: 36px;
+}
+.icon-btn--small svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- segmented control + chips ------------------------------------------ */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.chip {
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--t-s);
+  font-weight: 600;
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.chip:hover {
+  border-color: var(--control);
+}
+.chip[aria-checked='true'] {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  border-color: var(--accent);
+}
+.segmented--small .chip {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-xs);
+}
+
+/* ---- fields --------------------------------------------------------------- */
+.field {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--control);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  font-size: 16px; /* 16 px stops phones zooming on focus */
+}
+.field::placeholder {
+  color: var(--ink-2);
+  opacity: 0.85;
+}
+select.field {
+  padding-right: var(--s-6);
+}
+.field--time {
+  width: auto;
+}
+
+label {
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+/* ---- check button (task done) -------------------------------------------- */
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 8px;
+  border-radius: var(--r-s);
+  border: 2px solid var(--control);
+  background: var(--surface);
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.check::before {
+  /* stretch the hit area to 44 px without growing the box */
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.check {
+  position: relative;
+}
+.check svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset var(--dur-3) var(--ease-enter);
+}
+.check:hover {
+  border-color: var(--accent);
+}
+.check.is-done {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check.is-done svg {
+  stroke-dashoffset: 0;
+}
+
+/* ---- tags ---------------------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-s);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+.tag--work {
+  background: var(--work-fill);
+}
+.tag--work::before {
+  background: var(--work);
+}
+.tag--life {
+  background: var(--life-fill);
+}
+.tag--life::before {
+  background: var(--life);
+}
+
+/* ---- ticks (routine checkboxes) ------------------------------------------ */
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--target);
+  font-weight: 400;
+  font-size: var(--t-m);
+  cursor: pointer;
+}
+.tick input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--control);
+  border-radius: var(--r-s);
+  background: var(--surface) center / 16px no-repeat;
+  transition: background-color var(--dur-1) var(--ease);
+  cursor: pointer;
+}
+.tick input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] .tick input:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E");
+}
+.tick input:checked + span {
+  color: var(--ink-2);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* ---- timer disc ---------------------------------------------------------- */
+.timer-disc {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  width: 100%;
+}
+.timer-disc svg {
+  width: min(var(--disc-size), 100%);
+  aspect-ratio: 1;
+  height: auto;
+}
+.timer-disc__face {
+  fill: var(--disc-face);
+}
+.timer-disc__wedge {
+  fill: var(--disc-wedge);
+}
+.timer-disc--idle .timer-disc__wedge {
+  fill: color-mix(in srgb, var(--disc-wedge) 22%, var(--disc-face));
+}
+.timer-disc--calm .timer-disc__wedge {
+  fill: var(--disc-calm);
+}
+.timer-disc--warn .timer-disc__wedge {
+  fill: var(--warn);
+}
+.timer-disc__tick {
+  stroke: var(--control);
+  stroke-width: 1;
+}
+.timer-disc__hub {
+  fill: var(--surface);
+}
+.timer-disc__centre {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.timer-disc__time {
+  font-size: var(--t-timer);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.timer-disc__sub {
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}

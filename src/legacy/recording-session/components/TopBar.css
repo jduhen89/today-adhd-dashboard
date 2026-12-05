@@ -1,0 +1,61 @@
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-heavy);
+    padding-bottom: 20px;
+}
+
+.brand-time {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.time-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+.time-display span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--text-main);
+    border-radius: 2px;
+    position: relative;
+}
+.logo-icon::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    background: var(--bg-env);
+    border-radius: 1px;
+}
+
+.top-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
